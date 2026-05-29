@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAZI.DEV — Next-Gen Digital Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════
+   PIXEL-GLOSS — Complete Site Stylesheet
+   Change --pixel-accent once → updates everywhere
+═══════════════════════════════════════════════════════ */
+
+:root {
+  --pixel-accent:        #00f2ff;
+  --pixel-accent-dim:    rgba(0,242,255,0.12);
+  --pixel-accent-glow:   rgba(0,242,255,0.32);
+  --pixel-accent-rgb:    0,242,255;
+  --pixel-secondary:     #a259ff;
+  --pixel-secondary-dim: rgba(162,89,255,0.13);
+  --pixel-gold:          #ffd966;
+  --pixel-gold-dim:      rgba(255,217,102,0.11);
+  --bg-base:             #0b0b0f;
+  --bg-surface:          #111118;
+  --bg-elevated:         #18181f;
+  --bg-card:             rgba(16,16,26,0.58);
+  --text-primary:        #eeeef8;
+  --text-secondary:      #8787a8;
+  --text-muted:          #44445a;
+  --border-pixel:        1px solid rgba(0,242,255,0.22);
+  --border-subtle:       1px solid rgba(255,255,255,0.055);
+  --blur-card:           blur(12px);
+  --font-body:           'Montserrat', sans-serif;
+  --font-pixel:          'Share Tech Mono', monospace;
+  --radius-sm:           4px;
+  --radius-md:           8px;
+  --radius-lg:           14px;
+  --t-fast:              140ms cubic-bezier(.4,0,.2,1);
+  --t-base:              260ms cubic-bezier(.4,0,.2,1);
+  --t-slow:              480ms cubic-bezier(.4,0,.2,1);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(var(--pixel-accent-rgb),.055) 1px, transparent 0),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(var(--pixel-accent-rgb),.045) 0%, transparent 65%);
+  background-size: 22px 22px, 100% 100%;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ── Typography ── */
+h1,h2,h3,h4{font-family:var(--font-body);font-weight:700;line-height:1.18;color:var(--text-primary);letter-spacing:-.015em}
+h1{font-size:clamp(2.2rem,5.5vw,4rem)}
+h2{font-size:clamp(1.6rem,3.5vw,2.4rem)}
+h3{font-size:1.2rem;font-weight:600}
+h4{font-size:.95rem;font-weight:600}
+p{color:var(--text-secondary)}
+a{color:var(--pixel-accent);text-decoration:none;transition:opacity var(--t-fast)}
+a:hover{opacity:.72}
+code{font-family:var(--font-pixel);font-size:.82em;color:var(--pixel-accent)}
+
+.pixel-label{font-family:var(--font-pixel);font-size:.68rem;letter-spacing:.13em;text-transform:uppercase}
+.text-accent{color:var(--pixel-accent)}
+.text-violet{color:var(--pixel-secondary)}
+.text-gold{color:var(--pixel-gold)}
+.text-muted{color:var(--text-muted)}
+.text-center{text-align:center}
+
+/* ── Layout ── */
+.container{width:100%;max-width:1180px;margin:0 auto;padding:0 1.5rem}
+.section{padding:5rem 0}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65em 1.5em;font-family:var(--font-body);font-size:.88rem;font-weight:600;border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background var(--t-fast),border-color var(--t-fast),box-shadow var(--t-fast),transform var(--t-fast),color var(--t-fast);white-space:nowrap;user-select:none;letter-spacing:.01em}
+.btn:active{transform:scale(.97)}
+.btn--primary{background:var(--pixel-accent);color:#030d0e;border-color:var(--pixel-accent)}
+.btn--primary:hover{background:transparent;color:var(--pixel-accent);box-shadow:0 0 22px var(--pixel-accent-glow)}
+.btn--ghost{background:transparent;color:var(--pixel-accent);border-color:rgba(var(--pixel-accent-rgb),.38)}
+.btn--ghost:hover{background:var(--pixel-accent-dim);border-color:var(--pixel-accent);box-shadow:0 0 16px var(--pixel-accent-glow)}
+.btn--violet{background:var(--pixel-secondary);color:#fff;border-color:var(--pixel-secondary)}
+.btn--violet:hover{background:transparent;color:var(--pixel-secondary);box-shadow:0 0 20px rgba(162,89,255,.38)}
+.btn--sm{padding:.45em 1.1em;font-size:.8rem}
+
+/* ── Glassmorphism Card ── */
+.card{background:var(--bg-card);backdrop-filter:var(--blur-card);-webkit-backdrop-filter:var(--blur-card);border:1px solid rgba(var(--pixel-accent-rgb),.17);border-radius:var(--radius-lg);padding:1.75rem;position:relative;overflow:hidden;transition:transform var(--t-base),box-shadow var(--t-base),border-color var(--t-base)}
+.card::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(var(--pixel-accent-rgb),.038) 1px,transparent 0);background-size:14px 14px;pointer-events:none;border-radius:inherit}
+.card::after{content:'';position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--pixel-accent),transparent);opacity:.45;transition:opacity var(--t-base)}
+.card:hover{transform:translateY(-4px);border-color:rgba(var(--pixel-accent-rgb),.42);box-shadow:0 0 28px var(--pixel-accent-glow),0 18px 48px rgba(0,0,0,.55)}
+.card:hover::after{opacity:1}
+.card--violet{border-color:rgba(162,89,255,.2)}
+.card--violet::after{background:linear-gradient(90deg,transparent,var(--pixel-secondary),transparent)}
+.card--violet:hover{border-color:rgba(162,89,255,.5);box-shadow:0 0 28px rgba(162,89,255,.3),0 18px 48px rgba(0,0,0,.5)}
+.card--gold{border-color:rgba(255,217,102,.18)}
+.card--gold::after{background:linear-gradient(90deg,transparent,var(--pixel-gold),transparent)}
+.card--gold:hover{border-color:rgba(255,217,102,.42);box-shadow:0 0 28px rgba(255,217,102,.25),0 18px 48px rgba(0,0,0,.5)}
+.card--flat{transition:none}
+.card--flat:hover{transform:none}
+
+/* ── Product Card ── */
+.product-card{background:rgba(14,14,22,.6);backdrop-filter:var(--blur-card);-webkit-backdrop-filter:var(--blur-card);border:1px solid rgba(var(--pixel-accent-rgb),.14);border-radius:var(--radius-lg);overflow:hidden;position:relative;transition:transform var(--t-base),box-shadow var(--t-base),border-color var(--t-base)}
+.product-card:hover{transform:translateY(-5px);border-color:rgba(var(--pixel-accent-rgb),.4);box-shadow:0 0 22px var(--pixel-accent-glow),0 14px 36px rgba(0,0,0,.6)}
+.pcard-thumb{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.pcard-thumb svg{width:100%;height:100%;position:absolute;inset:0}
+.pcard-body{padding:1.1rem 1.2rem 1.4rem}
+.pcard-tag{font-family:var(--font-pixel);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pixel-accent);background:var(--pixel-accent-dim);border:1px solid rgba(var(--pixel-accent-rgb),.28);padding:2px 8px;border-radius:var(--radius-sm);display:inline-block;margin-bottom:.55rem}
+.pcard-name{font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:.3rem}
+.pcard-desc{font-size:.82rem;color:var(--text-secondary);line-height:1.55;margin-bottom:.9rem}
+.pcard-price{font-size:1.35rem;font-weight:800;color:var(--pixel-accent)}
+.pcard-footer{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-pixel);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:var(--radius-sm);border:1px solid}
+.badge::before{content:'';display:inline-block;width:5px;height:5px;border-radius:1px;background:currentColor;flex-shrink:0}
+.badge--cyan{color:var(--pixel-accent);background:var(--pixel-accent-dim);border-color:rgba(var(--pixel-accent-rgb),.28)}
+.badge--violet{color:var(--pixel-secondary);background:var(--pixel-secondary-dim);border-color:rgba(162,89,255,.28)}
+.badge--gold{color:var(--pixel-gold);background:var(--pixel-gold-dim);border-color:rgba(255,217,102,.28)}
+.badge--red{color:#ff6b6b;background:rgba(255,107,107,.1);border-color:rgba(255,107,107,.28)}
+
+/* ── Grids ── */
+.grid{display:grid;gap:1.5rem}
+.grid--2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid--3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid--4{grid-template-columns:repeat(auto-fit,minmax(195px,1fr))}
+
+/* ── Section Header ── */
+.sec-header{margin-bottom:3.5rem}
+.sec-eyebrow{font-family:var(--font-pixel);font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--pixel-accent);display:flex;align-items:center;gap:.6rem;margin-bottom:.65rem}
+.sec-eyebrow::before,.sec-eyebrow::after{content:'';flex:1;height:1px;background:rgba(var(--pixel-accent-rgb),.22);max-width:48px}
+
+/* ── Stat Card ── */
+.stat-card{background:rgba(var(--pixel-accent-rgb),.05);border:1px solid rgba(var(--pixel-accent-rgb),.17);border-radius:var(--radius-lg);padding:1.5rem;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;bottom:0;right:0;width:36px;height:36px;border-right:2px solid rgba(var(--pixel-accent-rgb),.28);border-bottom:2px solid rgba(var(--pixel-accent-rgb),.28);border-radius:0 0 var(--radius-lg) 0}
+.stat-val{font-size:2.4rem;font-weight:800;color:var(--pixel-accent);line-height:1;margin-bottom:.3rem}
+.stat-lbl{font-family:var(--font-pixel);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary)}
+
+/* ── Divider ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(var(--pixel-accent-rgb),.28) 30%,rgba(var(--pixel-accent-rgb),.28) 70%,transparent);border:none;margin:0}
+
+/* ── Input ── */
+.input{width:100%;background:rgba(255,255,255,.038);border:1px solid rgba(var(--pixel-accent-rgb),.2);border-radius:var(--radius-md);color:var(--text-primary);font-family:var(--font-body);font-size:.88rem;padding:.65em 1em;outline:none;transition:border-color var(--t-fast),box-shadow var(--t-fast),background var(--t-fast)}
+.input:focus{border-color:var(--pixel-accent);background:rgba(var(--pixel-accent-rgb),.05);box-shadow:0 0 0 3px var(--pixel-accent-dim)}
+.input::placeholder{color:var(--text-muted)}
+textarea.input{resize:vertical;min-height:120px}
+
+/* ── Animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 14px var(--pixel-accent-glow)}50%{box-shadow:0 0 32px rgba(var(--pixel-accent-rgb),.55)}}
+@keyframes scanLine{0%{transform:translateY(-100%)}100%{transform:translateY(200vh)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes rotateSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+.anim-fadeup{animation:fadeUp .6s ease both}
+.glow-pulse{animation:glowPulse 2.8s ease-in-out infinite}
+.anim-float{animation:float 3.8s ease-in-out infinite}
+.anim-d1{animation-delay:.1s}.anim-d2{animation-delay:.2s}.anim-d3{animation-delay:.3s}.anim-d4{animation-delay:.4s}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-base)}
+::-webkit-scrollbar-thumb{background:rgba(var(--pixel-accent-rgb),.22);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(var(--pixel-accent-rgb),.48)}
+::selection{background:var(--pixel-accent-dim);color:var(--pixel-accent)}
+
+/* ─────────────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────────────── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(8,8,12,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:var(--border-subtle);padding:.9rem 0;transition:background var(--t-base)}
+.nav.scrolled{background:rgba(8,8,12,.92);border-bottom:1px solid rgba(var(--pixel-accent-rgb),.12)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.nav-logo{font-family:var(--font-pixel);font-size:.95rem;letter-spacing:.14em;color:var(--pixel-accent);text-decoration:none;text-shadow:0 0 14px var(--pixel-accent-glow);flex-shrink:0}
+.nav-links{display:flex;list-style:none;gap:2rem;align-items:center}
+.nav-links a{font-size:.83rem;font-weight:500;color:var(--text-secondary);transition:color var(--t-fast)}
+.nav-links a:hover,.nav-links a.active{color:var(--pixel-accent)}
+.nav-links a.active{position:relative}
+.nav-links a.active::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--pixel-accent)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.nav-hamburger span{display:block;width:22px;height:2px;background:var(--text-secondary);border-radius:2px;transition:transform var(--t-fast),opacity var(--t-fast)}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(8,8,12,.97);z-index:199;flex-direction:column;align-items:center;justify-content:center;gap:2rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{font-size:1.4rem;font-weight:700;color:var(--text-primary)}
+.mobile-menu a:hover{color:var(--pixel-accent)}
+.mobile-close{position:absolute;top:1.2rem;right:1.5rem;font-family:var(--font-pixel);font-size:.7rem;letter-spacing:.1em;color:var(--text-muted);background:none;border:none;cursor:pointer}
+
+/* ─────────────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────────────── */
+.hero{position:relative;overflow:hidden;padding:9rem 0 6rem;text-align:center}
+.hero-glow{position:absolute;top:-8%;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(var(--pixel-accent-rgb),.08) 0%,transparent 68%);pointer-events:none}
+.hero-scanline{position:absolute;inset-x:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(var(--pixel-accent-rgb),.4),transparent);animation:scanLine 6s linear infinite;pointer-events:none;opacity:.5}
+.hero-eyebrow{font-family:var(--font-pixel);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pixel-accent);margin-bottom:1.1rem;display:block;animation:fadeUp .5s ease both}
+.hero h1{margin-bottom:1.1rem;animation:fadeUp .6s .1s ease both}
+.hero h1 .accent-line{display:block;color:var(--pixel-accent);text-shadow:0 0 50px rgba(var(--pixel-accent-rgb),.38)}
+.hero-sub{font-size:1.05rem;color:var(--text-secondary);max-width:580px;margin:0 auto 2rem;animation:fadeUp .6s .2s ease both}
+.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp .6s .3s ease both}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;animation:fadeUp .6s .5s ease both}
+.hero-scroll span{font-family:var(--font-pixel);font-size:.58rem;letter-spacing:.14em;color:var(--text-muted)}
+.hero-scroll-arrow{width:18px;height:18px;border-right:1px solid rgba(var(--pixel-accent-rgb),.5);border-bottom:1px solid rgba(var(--pixel-accent-rgb),.5);transform:rotate(45deg);animation:float 1.6s ease-in-out infinite}
+
+/* Hero background SVG canvas art */
+.hero-canvas{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.hero-canvas svg{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:1}
+
+/* ─────────────────────────────────────────────────────
+   FEATURES / WHY US
+───────────────────────────────────────────────────── */
+.feature-icon{width:48px;height:48px;border-radius:var(--radius-md);background:var(--pixel-accent-dim);border:1px solid rgba(var(--pixel-accent-rgb),.28);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;flex-shrink:0}
+.feature-icon svg{width:22px;height:22px;stroke:var(--pixel-accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ─────────────────────────────────────────────────────
+   SERVICES / PRODUCTS
+───────────────────────────────────────────────────── */
+.services-tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2.5rem;justify-content:center}
+.tab-btn{font-family:var(--font-pixel);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;padding:.4em 1em;border-radius:var(--radius-sm);border:1px solid rgba(var(--pixel-accent-rgb),.22);background:transparent;color:var(--text-secondary);cursor:pointer;transition:all var(--t-fast)}
+.tab-btn:hover{color:var(--pixel-accent);border-color:rgba(var(--pixel-accent-rgb),.5)}
+.tab-btn.active{background:var(--pixel-accent-dim);color:var(--pixel-accent);border-color:var(--pixel-accent)}
+
+/* Pixel art SVG thumbnail backgrounds */
+.thumb-cyan{background:linear-gradient(135deg,#011519 0%,#010d12 100%)}
+.thumb-violet{background:linear-gradient(135deg,#0e0816 0%,#070412 100%)}
+.thumb-gold{background:linear-gradient(135deg,#12100 0%,#100e00 100%)}
+
+/* ─────────────────────────────────────────────────────
+   PROCESS STEPS
+───────────────────────────────────────────────────── */
+.process-step{display:flex;gap:1.5rem;align-items:flex-start}
+.step-num{font-family:var(--font-pixel);font-size:1.8rem;font-weight:700;color:rgba(var(--pixel-accent-rgb),.2);line-height:1;flex-shrink:0;width:3rem;text-align:center}
+.step-connector{position:absolute;left:1.5rem;top:2.4rem;bottom:-1.5rem;width:1px;background:linear-gradient(to bottom,rgba(var(--pixel-accent-rgb),.25),transparent)}
+
+/* ─────────────────────────────────────────────────────
+   TESTIMONIALS
+───────────────────────────────────────────────────── */
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;border:1px solid rgba(var(--pixel-accent-rgb),.3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+.stars{color:var(--pixel-gold);font-size:.9rem;letter-spacing:2px;margin-bottom:.75rem}
+.quote-mark{font-size:2.5rem;line-height:.8;color:rgba(var(--pixel-accent-rgb),.18);font-family:Georgia,serif;margin-bottom:.5rem}
+
+/* ─────────────────────────────────────────────────────
+   PRICING
+───────────────────────────────────────────────────── */
+.price-card{display:flex;flex-direction:column;gap:1.2rem}
+.price-tag{font-size:2.6rem;font-weight:800;color:var(--text-primary);line-height:1}
+.price-tag span{font-size:1rem;font-weight:400;color:var(--text-secondary)}
+.price-list{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.price-list li{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:var(--text-secondary)}
+.price-list li::before{content:'';width:6px;height:6px;border-radius:1px;background:var(--pixel-accent);flex-shrink:0}
+.price-list li.no::before{background:var(--text-muted)}
+.price-list li.no{color:var(--text-muted)}
+.popular-ribbon{position:absolute;top:1.2rem;right:1.2rem}
+
+/* ─────────────────────────────────────────────────────
+   TECH STACK
+───────────────────────────────────────────────────── */
+.tech-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;background:rgba(255,255,255,.04);border:var(--border-subtle);border-radius:var(--radius-sm);font-family:var(--font-pixel);font-size:.62rem;letter-spacing:.08em;color:var(--text-secondary);white-space:nowrap}
+.tech-pill svg{width:14px;height:14px;flex-shrink:0}
+.tech-scroll{display:flex;gap:.7rem;flex-wrap:wrap}
+
+/* ─────────────────────────────────────────────────────
+   FAQ
+───────────────────────────────────────────────────── */
+.faq-item{border-bottom:var(--border-subtle)}
+.faq-q{width:100%;background:none;border:none;color:var(--text-primary);font-family:var(--font-body);font-size:.95rem;font-weight:600;text-align:left;padding:1.2rem 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color var(--t-fast)}
+.faq-q:hover{color:var(--pixel-accent)}
+.faq-arrow{width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;transition:transform var(--t-base)}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height var(--t-slow)}
+.faq-item.open .faq-a{max-height:400px}
+.faq-a p{padding-bottom:1.2rem;font-size:.9rem}
+
+/* ─────────────────────────────────────────────────────
+   ABOUT / CTA BAND
+───────────────────────────────────────────────────── */
+.cta-band{background:linear-gradient(135deg,rgba(var(--pixel-accent-rgb),.07) 0%,rgba(162,89,255,.07) 100%);border-top:var(--border-subtle);border-bottom:var(--border-subtle);position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(var(--pixel-accent-rgb),.055) 1px,transparent 0);background-size:18px 18px}
+.cta-content{position:relative;z-index:1;text-align:center;padding:5rem 0}
+
+/* ─────────────────────────────────────────────────────
+   CONTACT
+───────────────────────────────────────────────────── */
+.contact-info-item{display:flex;align-items:flex-start;gap:1rem}
+.contact-icon{width:40px;height:40px;border-radius:var(--radius-md);background:var(--pixel-accent-dim);border:1px solid rgba(var(--pixel-accent-rgb),.25);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:18px;height:18px;stroke:var(--pixel-accent);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ─────────────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────────────── */
+.footer{background:var(--bg-surface);border-top:var(--border-subtle);padding:3.5rem 0 2rem}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+.footer-brand p{font-size:.85rem;color:var(--text-muted);margin-top:.75rem;line-height:1.65;max-width:240px}
+.footer-heading{font-family:var(--font-pixel);font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:var(--pixel-accent);margin-bottom:1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.footer-links a{font-size:.85rem;color:var(--text-muted);transition:color var(--t-fast)}
+.footer-links a:hover{color:var(--pixel-accent)}
+.footer-bottom{border-top:var(--border-subtle);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.78rem;color:var(--text-muted)}
+.social-links{display:flex;gap:.75rem}
+.social-link{width:34px;height:34px;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:border-color var(--t-fast),background var(--t-fast)}
+.social-link:hover{border-color:rgba(var(--pixel-accent-rgb),.4);background:var(--pixel-accent-dim)}
+.social-link svg{width:15px;height:15px;stroke:var(--text-muted);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke var(--t-fast)}
+.social-link:hover svg{stroke:var(--pixel-accent)}
+
+/* ── Utility ── */
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-sm{gap:.5rem}.gap-md{gap:1rem}.gap-lg{gap:1.5rem}.mb-sm{margin-bottom:.5rem}.mb-md{margin-bottom:1rem}.mb-lg{margin-bottom:1.5rem}.mt-md{margin-top:1rem}.mt-lg{margin-top:1.5rem}.w-full{width:100%}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+}
+@media(max-width:600px){
+  .container{padding:0 1rem}
+  .section{padding:3.5rem 0}
+  h1{font-size:2rem}
+  h2{font-size:1.5rem}
+  .hero{padding:7rem 0 4rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-scroll{display:none}
+  .stat-val{font-size:2rem}
+}
+
+/* Cursor dot */
+.cursor-dot{position:fixed;width:6px;height:6px;border-radius:1px;background:var(--pixel-accent);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s ease;mix-blend-mode:screen}
+</style>
+</head>
+<body>
+
+<!-- cursor dot -->
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">[ CLOSE ]</button>
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#work" onclick="closeMobile()">Work</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">MAZI.DEV</a>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn--ghost btn--sm" style="display:none" id="navCta">Hire Me</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="home">
+  <div class="hero-canvas">
+    <svg viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- pixel grid dots -->
+      <defs>
+        <pattern id="pgrid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="2" height="2" fill="rgba(0,242,255,0.06)"/>
+        </pattern>
+        <radialGradient id="heroVignette" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="rgba(0,242,255,0.0)"/>
+          <stop offset="100%" stop-color="rgba(11,11,15,0.9)"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="700" fill="url(#pgrid)"/>
+      <!-- decorative lines -->
+      <line x1="0" y1="350" x2="480" y2="350" stroke="rgba(0,242,255,0.08)" stroke-width="1"/>
+      <line x1="960" y1="350" x2="1440" y2="350" stroke="rgba(0,242,255,0.08)" stroke-width="1"/>
+      <line x1="720" y1="0" x2="720" y2="200" stroke="rgba(0,242,255,0.06)" stroke-width="1"/>
+      <line x1="720" y1="500" x2="720" y2="700" stroke="rgba(0,242,255,0.06)" stroke-width="1"/>
+      <!-- corner brackets -->
+      <path d="M60,60 L60,120 M60,60 L120,60" stroke="rgba(0,242,255,0.2)" stroke-width="1.5" fill="none"/>
+      <path d="M1380,60 L1380,120 M1380,60 L1320,60" stroke="rgba(0,242,255,0.2)" stroke-width="1.5" fill="none"/>
+      <path d="M60,640 L60,580 M60,640 L120,640" stroke="rgba(0,242,255,0.2)" stroke-width="1.5" fill="none"/>
+      <path d="M1380,640 L1380,580 M1380,640 L1320,640" stroke="rgba(0,242,255,0.2)" stroke-width="1.5" fill="none"/>
+      <!-- floating pixel squares -->
+      <rect x="140" y="160" width="6" height="6" fill="rgba(0,242,255,0.18)" rx="1"/>
+      <rect x="1260" y="180" width="6" height="6" fill="rgba(162,89,255,0.18)" rx="1"/>
+      <rect x="200" y="500" width="4" height="4" fill="rgba(255,217,102,0.15)" rx="1"/>
+      <rect x="1200" y="520" width="4" height="4" fill="rgba(0,242,255,0.15)" rx="1"/>
+      <rect x="100" y="350" width="3" height="3" fill="rgba(0,242,255,0.12)" rx="0"/>
+      <rect x="1340" y="350" width="3" height="3" fill="rgba(0,242,255,0.12)" rx="0"/>
+      <!-- central vignette -->
+      <rect width="1440" height="700" fill="url(#heroVignette)"/>
+    </svg>
+  </div>
+  <div class="hero-glow"></div>
+  <div class="hero-scanline"></div>
+  <div class="container hero-content">
+    <span class="hero-eyebrow">// Emmanuel Martin · Full-Stack Creative Dev</span>
+    <h1>
+      Where Code Meets<br>
+      <span class="accent-line">Premium Design</span>
+    </h1>
+    <p class="hero-sub">
+      Building high-performance websites, digital experiences, and content
+      systems for brands that refuse to settle for ordinary.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn btn--primary glow-pulse">View My Work</a>
+      <a href="#contact" class="btn btn--ghost">Start a Project</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-arrow"></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ STATS ═══ -->
+<section class="section" style="padding:3rem 0">
+  <div class="container">
+    <div class="grid grid--4">
+      <div class="stat-card reveal">
+        <div class="stat-val">7+</div>
+        <div class="stat-lbl">Years Experience</div>
+      </div>
+      <div class="stat-card reveal" style="--pixel-accent:#a259ff;--pixel-accent-rgb:162,89,255;--pixel-accent-dim:rgba(162,89,255,0.12);--pixel-accent-glow:rgba(162,89,255,0.3)">
+        <div class="stat-val" style="color:var(--pixel-accent)">60+</div>
+        <div class="stat-lbl">Projects Shipped</div>
+      </div>
+      <div class="stat-card reveal" style="--pixel-accent:#ffd966;--pixel-accent-rgb:255,217,102;--pixel-accent-dim:rgba(255,217,102,0.11);--pixel-accent-glow:rgba(255,217,102,0.28)">
+        <div class="stat-val" style="color:var(--pixel-accent)">3</div>
+        <div class="stat-lbl">Active Platforms</div>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-val">∞</div>
+        <div class="stat-lbl">Lines of Passion</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ FEATURES / WHY ═══ -->
+<section class="section" id="features">
+  <div class="container">
+    <div class="sec-header text-center reveal">
+      <div class="sec-eyebrow">Why Work With Me</div>
+      <h2>Built Different.<br><span class="text-accent">By Design.</span></h2>
+    </div>
+    <div class="grid grid--3" style="gap:1.25rem">
+
+      <div class="card reveal anim-d1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3 class="mb-sm">Full-Stack Development</h3>
+        <p style="font-size:.88rem">From pixel-perfect frontends to robust back-end APIs. Python, JavaScript, and everything in between — built to perform at scale.</p>
+      </div>
+
+      <div class="card reveal anim-d2">
+        <div class="feature-icon" style="background:var(--pixel-secondary-dim);border-color:rgba(162,89,255,.28)">
+          <svg viewBox="0 0 24 24" style="stroke:var(--pixel-secondary)"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="mb-sm">Content & Streaming</h3>
+        <p style="font-size:.88rem">Active creator on YouTube Shorts, Instagram, and Twitch. I build content systems that grow audiences and convert viewers into communities.</p>
+      </div>
+
+      <div class="card reveal anim-d3">
+        <div class="feature-icon" style="background:var(--pixel-gold-dim);border-color:rgba(255,217,102,.28)">
+          <svg viewBox="0 0 24 24" style="stroke:var(--pixel-gold)"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <h3 class="mb-sm">Design Systems</h3>
+        <p style="font-size:.88rem">Dark-mode-first, glassmorphic, pixel-accented UI systems that feel premium across every breakpoint and device. CSS that scales.</p>
+      </div>
+
+      <div class="card reveal anim-d1">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 class="mb-sm">PC Building & Hardware</h3>
+        <p style="font-size:.88rem">Custom rig builds, cable management, and performance tuning. I speak fluent motherboard, and I bring that precision to every project.</p>
+      </div>
+
+      <div class="card reveal anim-d2">
+        <div class="feature-icon" style="background:var(--pixel-secondary-dim);border-color:rgba(162,89,255,.28)">
+          <svg viewBox="0 0 24 24" style="stroke:var(--pixel-secondary)"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+        <h3 class="mb-sm">Music Production</h3>
+        <p style="font-size:.88rem">Piano-trained producer with a feel for rhythm and atmosphere. Music as a service for content intros, streams, and branded audio identity.</p>
+      </div>
+
+      <div class="card reveal anim-d3">
+        <div class="feature-icon" style="background:var(--pixel-gold-dim);border-color:rgba(255,217,102,.28)">
+          <svg viewBox="0 0 24 24" style="stroke:var(--pixel-gold)"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <h3 class="mb-sm">Dual-Market Expertise</h3>
+        <p style="font-size:.88rem">Based in Kyiv with an audience rooted in Japan and the US — I understand how to build products that resonate across cultures and time zones.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ SERVICES / PRODUCTS ═══ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="sec-header text-center reveal">
+      <div class="sec-eyebrow">Services</div>
+      <h2>What I <span class="text-accent">Build</span></h2>
+    </div>
+
+    <div class="services-tabs reveal" id="serviceTabs">
+      <button class="tab-btn active" data-tab="web">Web Dev</button>
+      <button class="tab-btn" data-tab="content">Content</button>
+      <button class="tab-btn" data-tab="design">Design</button>
+      <button class="tab-btn" data-tab="hardware">Hardware</button>
+    </div>
+
+    <div id="tabPanels">
+
+      <!-- Web Dev -->
+      <div class="tab-panel" data-panel="web">
+        <div class="grid grid--3">
+          <div class="product-card">
+            <div class="pcard-thumb thumb-cyan" style="height:140px">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="20" width="320" height="120" rx="6" fill="rgba(0,242,255,0.04)" stroke="rgba(0,242,255,0.15)" stroke-width="1"/>
+                <rect x="32" y="32" width="80" height="8" rx="2" fill="rgba(0,242,255,0.2)"/>
+                <rect x="32" y="48" width="55" height="6" rx="2" fill="rgba(0,242,255,0.1)"/>
+                <rect x="32" y="72" width="180" height="4" rx="1" fill="rgba(0,242,255,0.08)"/>
+                <rect x="32" y="82" width="140" height="4" rx="1" fill="rgba(0,242,255,0.06)"/>
+                <rect x="32" y="92" width="160" height="4" rx="1" fill="rgba(0,242,255,0.06)"/>
+                <rect x="32" y="110" width="70" height="20" rx="3" fill="rgba(0,242,255,0.15)" stroke="rgba(0,242,255,0.4)" stroke-width="1"/>
+                <text x="67" y="124" fill="rgba(0,242,255,0.8)" font-size="7" font-family="monospace" text-anchor="middle">LAUNCH</text>
+              </svg>
+            </div>
+            <div class="pcard-body">
+              <span class="pcard-tag">Most Popular</span>
+              <div class="pcard-name">Landing Pages</div>
+              <p class="pcard-desc">Conversion-focused one-pagers with glassmorphic design, micro-animations, and pixel-perfect mobile layouts.</p>
+              <div class="pcard-footer">
+                <span class="pcard-price">From $800</span>
+                <a href="#contact" class="btn btn--ghost btn--sm">Inquire</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" style="border-color:rgba(162,89,255,.15)">
+            <div class="pcard-thumb thumb-violet" style="height:140px">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
+                <rect x="20" y="10" width="140" height="140" rx="6" fill="rgba(162,89,255,0.04)" stroke="rgba(162,89,255,0.14)" stroke-width="1"/>
+                <rect x="174" y="10" width="166" height="66" rx="6" fill="rgba(162,89,255,0.04)" stroke="rgba(162,89,255,0.12)" stroke-width="1"/>
+                <rect x="174" y="84" width="166" height="66" rx="6" fill="rgba(162,89,255,0.04)" stroke="rgba(162,89,255,0.12)" stroke-width="1"/>
+                <rect x="32" y="24" width="60" height="6" rx="1" fill="rgba(162,89,255,0.25)"/>
+                <rect x="32" y="38" width="100" height="4" rx="1" fill="rgba(162,89,255,0.1)"/>
+                <rect x="32" y="48" width="80" height="4" rx="1" fill="rgba(162,89,255,0.07)"/>
+                <rect x="186" y="22" width="50" height="5" rx="1" fill="rgba(162,89,255,0.2)"/>
+                <rect x="186" y="96" width="50" height="5" rx="1" fill="rgba(162,89,255,0.2)"/>
+              </svg>
+            </div>
+            <div class="pcard-body">
+              <span class="pcard-tag" style="color:var(--pixel-secondary);background:var(--pixel-secondary-dim);border-color:rgba(162,89,255,.3)">Full Project</span>
+              <div class="pcard-name">Full Website</div>
+              <p class="pcard-desc">Multi-page site with CMS integration, SEO foundations, analytics, and a component-based design system.</p>
+              <div class="pcard-footer">
+                <span class="pcard-price" style="color:var(--pixel-secondary)">From $2,400</span>
+                <a href="#contact" class="btn btn--violet btn--sm">Inquire</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" style="border-color:rgba(255,217,102,.13)">
+            <div class="pcard-thumb" style="height:140px;background:linear-gradient(135deg,#0e0c00,#0a0900)">
+              <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="100" cy="80" r="50" fill="none" stroke="rgba(255,217,102,0.12)" stroke-width="1"/>
+                <circle cx="100" cy="80" r="35" fill="none" stroke="rgba(255,217,102,0.1)" stroke-width="1"/>
+                <path d="M60,80 L180,80 M100,40 L100,120" stroke="rgba(255,217,102,0.15)" stroke-width="1"/>
+                <rect x="200" y="30" width="140" height="20" rx="3" fill="rgba(255,217,102,0.06)" stroke="rgba(255,217,102,0.15)" stroke-width="1"/>
+                <rect x="200" y="60" width="100" height="14" rx="2" fill="rgba(255,217,102,0.04)"/>
+                <rect x="200" y="80" width="120" height="14" rx="2" fill="rgba(255,217,102,0.04)"/>
+                <rect x="200" y="100" width="90" height="14" rx="2" fill="rgba(255,217,102,0.04)"/>
+              </svg>
+            </div>
+            <div class="pcard-body">
+              <span class="pcard-tag" style="color:var(--pixel-gold);background:var(--pixel-gold-dim);border-color:rgba(255,217,102,.28)">Analytics</span>
+              <div class="pcard-name">Dashboard & Tools</div>
+              <p class="pcard-desc">Custom admin panels, data dashboards, and internal tools built in Python or JavaScript — no-nonsense utility with clean UI.</p>
+              <div class="pcard-footer">
+                <span class="pcard-price" style="color:var(--pixel-gold)">From $1,500</span>
+                <a href="#contact" class="btn btn--sm" style="background:var(--pixel-gold);color:#0a0800;border-color:var(--pixel-gold)">Inquire</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="tab-panel" data-panel="content" style="display:none">
+        <div class="grid grid--3">
+          <div class="product-card"><div class="pcard-thumb thumb-cyan" style="height:140px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(0,242,255,0.4)" stroke-width="1.5" stroke-linecap="round"><rect x="10" y="10" width="60" height="60" rx="4"/><line x1="25" y1="30" x2="55" y2="30"/><line x1="25" y1="40" x2="50" y2="40"/><line x1="25" y1="50" x2="45" y2="50"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag">Creator</span><div class="pcard-name">Short-Form Strategy</div><p class="pcard-desc">YouTube Shorts, Instagram Reels content calendars, scripting, and hook formulas optimised for algorithm growth.</p><div class="pcard-footer"><span class="pcard-price">From $350/mo</span><a href="#contact" class="btn btn--ghost btn--sm">Inquire</a></div></div>
+          </div>
+          <div class="product-card" style="border-color:rgba(162,89,255,.15)"><div class="pcard-thumb thumb-violet" style="height:140px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(162,89,255,0.4)" stroke-width="1.5" stroke-linecap="round"><circle cx="40" cy="40" r="28"/><polygon points="34,30 55,40 34,50"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag" style="color:var(--pixel-secondary);background:var(--pixel-secondary-dim);border-color:rgba(162,89,255,.3)">Live</span><div class="pcard-name">Twitch Stream Setup</div><p class="pcard-desc">Full OBS scene setup, overlays, alerts, and Apex Legends stream layout. Start streaming like a pro in one session.</p><div class="pcard-footer"><span class="pcard-price" style="color:var(--pixel-secondary)">$600 flat</span><a href="#contact" class="btn btn--violet btn--sm">Inquire</a></div></div>
+          </div>
+          <div class="product-card" style="border-color:rgba(255,217,102,.13)"><div class="pcard-thumb" style="height:140px;background:linear-gradient(135deg,#0e0c00,#0a0900);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(255,217,102,0.4)" stroke-width="1.5" stroke-linecap="round"><path d="M40 10 L40 70 M10 40 L70 40"/><circle cx="40" cy="40" r="28" stroke-dasharray="4 3"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag" style="color:var(--pixel-gold);background:var(--pixel-gold-dim);border-color:rgba(255,217,102,.28)">Brand</span><div class="pcard-name">Brand Audio Kit</div><p class="pcard-desc">Custom intro jingles, notification sounds, and stream music packages produced on piano — your sonic identity, locked in.</p><div class="pcard-footer"><span class="pcard-price" style="color:var(--pixel-gold)">From $280</span><a href="#contact" class="btn btn--sm" style="background:var(--pixel-gold);color:#0a0800;border-color:var(--pixel-gold)">Inquire</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Design -->
+      <div class="tab-panel" data-panel="design" style="display:none">
+        <div class="grid grid--3">
+          <div class="product-card"><div class="pcard-thumb thumb-cyan" style="height:140px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(0,242,255,0.4)" stroke-width="1.5" stroke-linecap="round"><rect x="12" y="20" width="56" height="40" rx="3"/><line x1="12" y1="30" x2="68" y2="30"/><circle cx="19" cy="25" r="2" fill="rgba(0,242,255,0.4)"/><circle cx="26" cy="25" r="2" fill="rgba(0,242,255,0.25)"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag">UI/UX</span><div class="pcard-name">Design System</div><p class="pcard-desc">Component libraries, CSS variable systems, dark-mode first theming — pixel-gloss aesthetics packaged for your brand.</p><div class="pcard-footer"><span class="pcard-price">From $1,200</span><a href="#contact" class="btn btn--ghost btn--sm">Inquire</a></div></div>
+          </div>
+          <div class="product-card" style="border-color:rgba(162,89,255,.15)"><div class="pcard-thumb thumb-violet" style="height:140px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(162,89,255,0.4)" stroke-width="1.5" stroke-linecap="round"><rect x="15" y="15" width="24" height="50" rx="3"/><rect x="41" y="28" width="24" height="37" rx="3"/><line x1="15" y1="25" x2="39" y2="25"/><line x1="41" y1="38" x2="65" y2="38"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag" style="color:var(--pixel-secondary);background:var(--pixel-secondary-dim);border-color:rgba(162,89,255,.3)">Responsive</span><div class="pcard-name">Mobile-First UI</div><p class="pcard-desc">Layouts that feel native on every screen — from 320px to 4K. Fluid grids, adaptive typography, touch-optimised components.</p><div class="pcard-footer"><span class="pcard-price" style="color:var(--pixel-secondary)">From $900</span><a href="#contact" class="btn btn--violet btn--sm">Inquire</a></div></div>
+          </div>
+          <div class="product-card" style="border-color:rgba(255,217,102,.13)"><div class="pcard-thumb" style="height:140px;background:linear-gradient(135deg,#0e0c00,#0a0900);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(255,217,102,0.4)" stroke-width="1.5" stroke-linecap="round"><polygon points="40,12 50,35 75,35 55,52 63,75 40,60 17,75 25,52 5,35 30,35"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag" style="color:var(--pixel-gold);background:var(--pixel-gold-dim);border-color:rgba(255,217,102,.28)">Premium</span><div class="pcard-name">Brand Identity</div><p class="pcard-desc">Logo, color palette, typography selection, and a full style guide — a complete visual identity for launches and rebrands.</p><div class="pcard-footer"><span class="pcard-price" style="color:var(--pixel-gold)">From $650</span><a href="#contact" class="btn btn--sm" style="background:var(--pixel-gold);color:#0a0800;border-color:var(--pixel-gold)">Inquire</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hardware -->
+      <div class="tab-panel" data-panel="hardware" style="display:none">
+        <div class="grid grid--3">
+          <div class="product-card"><div class="pcard-thumb thumb-cyan" style="height:140px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(0,242,255,0.4)" stroke-width="1.5" stroke-linecap="round"><rect x="10" y="20" width="60" height="40" rx="4"/><rect x="18" y="28" width="20" height="24" rx="2"/><line x1="44" y1="32" x2="62" y2="32"/><line x1="44" y1="40" x2="58" y2="40"/><line x1="44" y1="48" x2="54" y2="48"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag">Build</span><div class="pcard-name">Custom PC Build</div><p class="pcard-desc">Spec consultation, component sourcing, full build and cable management. From streaming rigs to workstation monsters.</p><div class="pcard-footer"><span class="pcard-price">From $150 labor</span><a href="#contact" class="btn btn--ghost btn--sm">Inquire</a></div></div>
+          </div>
+          <div class="product-card" style="border-color:rgba(162,89,255,.15)"><div class="pcard-thumb thumb-violet" style="height:140px;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(162,89,255,0.4)" stroke-width="1.5" stroke-linecap="round"><path d="M20 60 L40 20 L60 60 Z"/><line x1="30" y1="44" x2="50" y2="44"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag" style="color:var(--pixel-secondary);background:var(--pixel-secondary-dim);border-color:rgba(162,89,255,.3)">Optimize</span><div class="pcard-name">Performance Tuning</div><p class="pcard-desc">BIOS settings, RAM XMP, thermal paste replacement, benchmark testing — squeeze every frame from existing hardware.</p><div class="pcard-footer"><span class="pcard-price" style="color:var(--pixel-secondary)">$80/session</span><a href="#contact" class="btn btn--violet btn--sm">Inquire</a></div></div>
+          </div>
+          <div class="product-card" style="border-color:rgba(255,217,102,.13)"><div class="pcard-thumb" style="height:140px;background:linear-gradient(135deg,#0e0c00,#0a0900);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 80 80" width="60" height="60" fill="none" stroke="rgba(255,217,102,0.4)" stroke-width="1.5" stroke-linecap="round"><rect x="20" y="20" width="40" height="40" rx="3"/><circle cx="40" cy="40" r="10"/><circle cx="40" cy="40" r="3" fill="rgba(255,217,102,0.3)"/></svg></div>
+            <div class="pcard-body"><span class="pcard-tag" style="color:var(--pixel-gold);background:var(--pixel-gold-dim);border-color:rgba(255,217,102,.28)">Setup</span><div class="pcard-name">Stream Rig Setup</div><p class="pcard-desc">Camera, capture card, mic, and lighting positioned for maximum production value. A streaming studio in your space.</p><div class="pcard-footer"><span class="pcard-price" style="color:var(--pixel-gold)">$200 flat</span><a href="#contact" class="btn btn--sm" style="background:var(--pixel-gold);color:#0a0800;border-color:var(--pixel-gold)">Inquire</a></div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ PROCESS ═══ -->
+<section class="section" id="work">
+  <div class="container">
+    <div class="grid grid--2" style="align-items:center;gap:4rem">
+      <div class="reveal">
+        <div class="sec-header">
+          <div class="sec-eyebrow">How I Work</div>
+          <h2>Process That <span class="text-accent">Delivers</span></h2>
+        </div>
+        <p style="margin-bottom:2rem">No guesswork. No surprise scopes. Four focused stages from idea to launch — with you in the loop at every pixel.</p>
+        <div style="display:flex;flex-direction:column;gap:2rem">
+          <div class="process-step">
+            <div class="step-num">01</div>
+            <div>
+              <h4 class="mb-sm">Discovery Call</h4>
+              <p style="font-size:.88rem">We align on goals, timeline, tech stack, and aesthetic direction. I ask the right questions so nothing is left to assumption.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">02</div>
+            <div>
+              <h4 class="mb-sm">Design & Prototyping</h4>
+              <p style="font-size:.88rem">Wireframes to high-fidelity mockups. You approve before a single line of production code is written.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">03</div>
+            <div>
+              <h4 class="mb-sm">Build & Test</h4>
+              <p style="font-size:.88rem">Clean, documented code. Cross-browser testing, performance profiling, and mobile checks built into every build cycle.</p>
+            </div>
+          </div>
+          <div class="process-step">
+            <div class="step-num">04</div>
+            <div>
+              <h4 class="mb-sm">Launch & Support</h4>
+              <p style="font-size:.88rem">Deploy, hand off, and stay available. 30-day post-launch support included on all projects over $500.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal anim-d2">
+        <div class="card" style="padding:2rem">
+          <span class="badge badge--cyan mb-md">Tech Stack</span>
+          <h3 style="margin-bottom:1.25rem">Tools I Work With</h3>
+          <div class="tech-scroll">
+            <span class="tech-pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Python</span>
+            <span class="tech-pill"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>JavaScript</span>
+            <span class="tech-pill">HTML5 / CSS3</span>
+            <span class="tech-pill">React</span>
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">Git / GitHub</span>
+            <span class="tech-pill">Figma</span>
+            <span class="tech-pill">OBS Studio</span>
+            <span class="tech-pill">Adobe Suite</span>
+            <span class="tech-pill">FL Studio</span>
+            <span class="tech-pill">WordPress</span>
+            <span class="tech-pill">Vercel</span>
+            <span class="tech-pill">Linux</span>
+          </div>
+        </div>
+        <div class="card card--violet mt-lg" style="padding:1.5rem">
+          <div class="flex items-center gap-md mb-md">
+            <div style="width:10px;height:10px;border-radius:2px;background:var(--pixel-secondary);animation:glowPulse 2s ease-in-out infinite;box-shadow:0 0 8px rgba(162,89,255,.5)"></div>
+            <span class="pixel-label" style="color:var(--pixel-secondary)">Currently Available</span>
+          </div>
+          <p style="font-size:.88rem;color:var(--text-secondary)">Taking on new projects for Q3 2026. Response time under 24h.</p>
+          <a href="#contact" class="btn btn--violet btn--sm mt-md">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="sec-header text-center reveal">
+      <div class="sec-eyebrow">Testimonials</div>
+      <h2>What Clients <span class="text-accent">Say</span></h2>
+    </div>
+    <div class="grid grid--3">
+
+      <div class="card reveal anim-d1">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-bottom:1.25rem">Mazi built our entire e-commerce frontend in under three weeks. The glassmorphic product cards alone converted 40% better than our old site. Absolutely elite work.</p>
+        <div class="flex items-center gap-md">
+          <div class="testimonial-avatar" style="background:var(--pixel-accent-dim);color:var(--pixel-accent)">AK</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Akira K.</div>
+            <div style="font-size:.78rem;color:var(--text-muted)">Founder, TokyoDrops</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--violet reveal anim-d2">
+        <div class="stars">★★★★★</div>
+        <div class="quote-mark">"</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-bottom:1.25rem">The Twitch overlay package Mazi put together is insane. My stream looks like a AAA production. Chat literally thinks I have a design team behind me.</p>
+        <div class="flex items-center gap-md">
+          <div class="testimonial-avatar" style="background:var(--pixel-secondary-dim);color:var(--pixel-secondary)">JR</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Jake R.</div>
+            <div style="font-size:.78rem;color:var(--text-muted)">Twitch Affiliate, @JakeRifts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--gold reveal anim-d3">
+        <div class="stars" style="color:var(--pixel-gold)">★★★★★</div>
+        <div class="quote-mark" style="color:rgba(255,217,102,.18)">"</div>
+        <p style="font-size:.88rem;color:var(--text-secondary);margin-bottom:1.25rem">We needed a dashboard for our marketing data fast. Mazi delivered a clean Python/JS tool in days. The dark UI looked so good we shipped it to the client as-is.</p>
+        <div class="flex items-center gap-md">
+          <div class="testimonial-avatar" style="background:var(--pixel-gold-dim);color:var(--pixel-gold)">NM</div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem">Nina M.</div>
+            <div style="font-size:.78rem;color:var(--text-muted)">Head of Growth, Launchpad</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ PRICING ═══ -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="sec-header text-center reveal">
+      <div class="sec-eyebrow">Pricing</div>
+      <h2>Simple, <span class="text-accent">Transparent</span> Plans</h2>
+      <p style="max-width:480px;margin:0 auto">No hidden fees. No retainer lock-ins. Pay for what you actually need.</p>
+    </div>
+    <div class="grid grid--3" style="align-items:start">
+
+      <!-- Starter -->
+      <div class="card price-card reveal anim-d1">
+        <div>
+          <span class="badge badge--cyan mb-md">Starter</span>
+          <div class="price-tag">$800<span> / project</span></div>
+          <p style="font-size:.82rem;margin-top:.5rem">Perfect for solo creators and small launches.</p>
+        </div>
+        <hr class="divider" style="margin:.5rem 0">
+        <ul class="price-list">
+          <li>Single landing page</li>
+          <li>Mobile-responsive layout</li>
+          <li>Glassmorphic UI components</li>
+          <li>Contact form integration</li>
+          <li>30-day support</li>
+          <li class="no">CMS integration</li>
+          <li class="no">Custom animations</li>
+        </ul>
+        <a href="#contact" class="btn btn--ghost w-full" style="justify-content:center">Get Started</a>
+      </div>
+
+      <!-- Pro — featured -->
+      <div class="card price-card reveal anim-d2" style="border-color:rgba(var(--pixel-accent-rgb),.45);box-shadow:0 0 36px var(--pixel-accent-glow)">
+        <div class="popular-ribbon">
+          <span class="badge badge--cyan">Most Popular</span>
+        </div>
+        <div>
+          <span class="badge badge--cyan mb-md">Pro</span>
+          <div class="price-tag">$2,400<span> / project</span></div>
+          <p style="font-size:.82rem;margin-top:.5rem">For brands ready to make a real statement.</p>
+        </div>
+        <hr class="divider" style="margin:.5rem 0">
+        <ul class="price-list">
+          <li>Up to 6 pages</li>
+          <li>CMS integration (Contentful / Sanity)</li>
+          <li>Custom animation system</li>
+          <li>SEO & performance audit</li>
+          <li>Design system handoff</li>
+          <li>Analytics setup</li>
+          <li>60-day support</li>
+        </ul>
+        <a href="#contact" class="btn btn--primary glow-pulse w-full" style="justify-content:center">Get Started</a>
+      </div>
+
+      <!-- Agency -->
+      <div class="card price-card reveal anim-d3">
+        <div>
+          <span class="badge badge--violet mb-md">Agency</span>
+          <div class="price-tag" style="color:var(--pixel-secondary)">Custom<span> pricing</span></div>
+          <p style="font-size:.82rem;margin-top:.5rem">Large-scale builds and ongoing partnerships.</p>
+        </div>
+        <hr class="divider" style="margin:.5rem 0">
+        <ul class="price-list" style="--pixel-accent:#a259ff;--pixel-accent-rgb:162,89,255">
+          <li>Unlimited pages</li>
+          <li>Full-stack development</li>
+          <li>API & backend systems</li>
+          <li>Dedicated Slack channel</li>
+          <li>Weekly progress calls</li>
+          <li>Priority turnaround</li>
+          <li>Retainer available</li>
+        </ul>
+        <a href="#contact" class="btn btn--violet w-full" style="justify-content:center">Let's Talk</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ FAQ ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="grid grid--2" style="gap:4rem;align-items:start">
+      <div class="reveal">
+        <div class="sec-header">
+          <div class="sec-eyebrow">FAQ</div>
+          <h2>Questions <span class="text-accent">Answered</span></h2>
+        </div>
+        <p>Can't find what you're looking for? <a href="#contact">Send me a message</a> and I'll get back to you within 24 hours.</p>
+      </div>
+      <div class="reveal anim-d2" id="faqList">
+
+        <div class="faq-item">
+          <button class="faq-q">Do you work with international clients?
+            <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>Absolutely. I'm based in Kyiv with clients and audiences in Japan and the US. I work across all time zones and primarily communicate via email, Slack, or Discord depending on what's most convenient for you.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">What's your typical turnaround?
+            <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>Landing pages take 5–10 business days. Full websites typically run 3–6 weeks depending on scope. I'll give you a precise timeline during our discovery call and hit it — no excuses.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Do you do ongoing maintenance?
+            <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>Yes. All projects include a post-launch support window. For longer-term needs, I offer monthly retainer arrangements that cover updates, new features, and priority response.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">Can I provide my own designs?
+            <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>Of course. I can work from Figma files, wireframes, or even rough sketches. Or we can start from scratch — I'll handle the full design-to-code pipeline.</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q">What payment methods do you accept?
+            <svg class="faq-arrow" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-a"><p>I accept bank transfers, PayPal, and crypto (USDT / ETH). Projects over $1,000 are billed 50% upfront and 50% on delivery. Smaller projects are billed in full upfront.</p></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BAND ═══ -->
+<div class="cta-band">
+  <div class="container">
+    <div class="cta-content reveal">
+      <span class="badge badge--cyan" style="margin-bottom:1.25rem">Open for Work</span>
+      <h2 style="margin-bottom:1rem">Ready to Build<br><span class="text-accent">Something Unforgettable?</span></h2>
+      <p style="max-width:460px;margin:0 auto 2rem">Let's turn your idea into a polished digital product. Response guaranteed within 24 hours.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <a href="#contact" class="btn btn--primary glow-pulse">Start a Project</a>
+        <a href="mailto:hello@mazi.dev" class="btn btn--ghost">hello@mazi.dev</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="grid grid--2" style="gap:4rem;align-items:center">
+      <div class="reveal">
+        <!-- Pixel art avatar card -->
+        <div class="card" style="aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:2.5rem">
+          <div style="width:96px;height:96px;border-radius:50%;border:2px solid rgba(var(--pixel-accent-rgb),.4);background:var(--pixel-accent-dim);display:flex;align-items:center;justify-content:center;box-shadow:0 0 30px var(--pixel-accent-glow)">
+            <svg viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="rgba(0,242,255,0.7)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="24" cy="16" r="8"/>
+              <path d="M8 40c0-8.837 7.163-16 16-16s16 7.163 16 16"/>
+            </svg>
+          </div>
+          <div style="text-align:center">
+            <div style="font-weight:800;font-size:1.15rem;margin-bottom:.2rem">Emmanuel Martin</div>
+            <div class="pixel-label" style="color:var(--pixel-accent)">MAZI.DEV</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:.5rem;width:100%">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;background:rgba(255,255,255,.03);border-radius:var(--radius-sm);border:var(--border-subtle)">
+              <span style="font-size:.8rem;color:var(--text-secondary)">Location</span>
+              <span style="font-size:.8rem;font-weight:600">Kyiv, Ukraine 🇺🇦</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;background:rgba(255,255,255,.03);border-radius:var(--radius-sm);border:var(--border-subtle)">
+              <span style="font-size:.8rem;color:var(--text-secondary)">Audience</span>
+              <span style="font-size:.8rem;font-weight:600">🇯🇵 JP · 🇺🇸 US</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;background:rgba(255,255,255,.03);border-radius:var(--radius-sm);border:var(--border-subtle)">
+              <span style="font-size:.8rem;color:var(--text-secondary)">Platforms</span>
+              <span style="font-size:.8rem;font-weight:600">YouTube · IG · Twitch</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem .8rem;background:rgba(255,255,255,.03);border-radius:var(--radius-sm);border:var(--border-subtle)">
+              <span style="font-size:.8rem;color:var(--text-secondary)">Status</span>
+              <span class="badge badge--cyan" style="font-size:.58rem">Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal anim-d2">
+        <div class="sec-header">
+          <div class="sec-eyebrow">About Me</div>
+          <h2>The Dev Behind <span class="text-accent">The Screen</span></h2>
+        </div>
+        <p style="margin-bottom:1rem">I'm Mazi — a full-stack developer and content creator with 7+ years spanning sales, IT, and digital production. I build things that feel as good as they look: fast, responsive, and dripping with intention.</p>
+        <p style="margin-bottom:1rem">Outside of code, I stream Apex Legends on Twitch, produce music on piano, build custom PCs, and cook — occasionally all in the same evening. That breadth isn't a distraction; it's what makes my work feel alive.</p>
+        <p style="margin-bottom:1.75rem">I care about craft. Whether it's a landing page, a stream overlay, or a Python dashboard — it ships clean or it doesn't ship.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="#contact" class="btn btn--primary">Work With Me</a>
+          <a href="#services" class="btn btn--ghost">See Services</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ═══ CONTACT ═══ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="sec-header text-center reveal">
+      <div class="sec-eyebrow">Contact</div>
+      <h2>Let's <span class="text-accent">Connect</span></h2>
+      <p style="max-width:440px;margin:0 auto">Tell me about your project. I read every message and respond within 24 hours.</p>
+    </div>
+    <div class="grid grid--2" style="gap:3rem;align-items:start">
+
+      <div class="reveal">
+        <div style="display:flex;flex-direction:column;gap:1rem" id="contactForm">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <input class="input" type="text" placeholder="First name" id="fname">
+            <input class="input" type="text" placeholder="Last name" id="lname">
+          </div>
+          <input class="input" type="email" placeholder="Email address" id="femail">
+          <input class="input" type="text" placeholder="Subject / project type" id="fsubject">
+          <textarea class="input" placeholder="Tell me about your project…" id="fmsg"></textarea>
+          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+            <button class="btn btn--primary" onclick="submitForm()">Send Message</button>
+            <span class="pixel-label" style="color:var(--text-muted)">≤ 24h response</span>
+          </div>
+          <div id="formFeedback" style="display:none;padding:.75rem 1rem;border-radius:var(--radius-md);font-size:.88rem"></div>
+        </div>
+      </div>
+
+      <div class="reveal anim-d2" style="display:flex;flex-direction:column;gap:1.25rem">
+        <div class="contact-info-item">
+          <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem;margin-bottom:.2rem">Email</div>
+            <a href="mailto:hello@mazi.dev" style="font-size:.88rem;color:var(--text-secondary)">hello@mazi.dev</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon" style="background:var(--pixel-secondary-dim);border-color:rgba(162,89,255,.25)"><svg viewBox="0 0 24 24" style="stroke:var(--pixel-secondary)"><path d="M21 2H3v16h5l4 4 4-4h5V2z"/></svg></div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem;margin-bottom:.2rem">Discord</div>
+            <span style="font-size:.88rem;color:var(--text-secondary)">mazi.dev#0001</span>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-icon" style="background:var(--pixel-gold-dim);border-color:rgba(255,217,102,.25)"><svg viewBox="0 0 24 24" style="stroke:var(--pixel-gold)"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></div>
+          <div>
+            <div style="font-weight:600;font-size:.88rem;margin-bottom:.2rem">Socials</div>
+            <span style="font-size:.88rem;color:var(--text-secondary)">@mazidev on all platforms</span>
+          </div>
+        </div>
+
+        <div class="card card--flat" style="margin-top:.5rem;padding:1.25rem">
+          <div class="flex items-center gap-md mb-md">
+            <div style="width:8px;height:8px;border-radius:2px;background:#00ff88;box-shadow:0 0 8px rgba(0,255,136,.6)"></div>
+            <span class="pixel-label" style="color:var(--text-secondary)">Available Q3 2026</span>
+          </div>
+          <p style="font-size:.83rem">Currently accepting Web Dev, Design System, and Content projects. Hardware consultations available on request.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" style="font-size:1rem">MAZI.DEV</a>
+        <p>Full-stack developer & content creator building premium digital experiences from Kyiv, Ukraine. Available worldwide.</p>
+        <div class="social-links mt-md">
+          <a href="#" class="social-link" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Twitch">
+            <svg viewBox="0 0 24 24"><path d="M21 2H3v16h5l4 4 4-4h5V2zM11 11V7m5 4V7"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="GitHub">
+            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">UI Design</a></li>
+          <li><a href="#services">Content Strategy</a></li>
+          <li><a href="#services">Stream Setup</a></li>
+          <li><a href="#services">PC Building</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Elsewhere</div>
+        <ul class="footer-links">
+          <li><a href="#">YouTube Shorts</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Twitch</a></li>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="mailto:hello@mazi.dev">Email</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MAZI.DEV · Emmanuel Martin · All rights reserved</p>
+      <p>Built with <code style="font-size:.7rem">pixel-gloss.css</code> · Kyiv, Ukraine</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Cursor dot ──
+const dot = document.getElementById('cursorDot');
+document.addEventListener('mousemove', e => {
+  dot.style.left = e.clientX + 'px';
+  dot.style.top  = e.clientY + 'px';
+});
+
+// ── Navbar scroll ──
+const navbar = document.getElementById('navbar');
+const navCta = document.getElementById('navCta');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+    navCta.style.display = 'inline-flex';
+  } else {
+    navbar.classList.remove('scrolled');
+    navCta.style.display = 'none';
+  }
+  // Active link highlight
+  const sections = ['home','services','work','about','pricing','contact'];
+  let current = 'home';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && window.scrollY >= el.offsetTop - 120) current = id;
+  });
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ── Mobile menu ──
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.add('open');
+});
+document.getElementById('mobileClose').addEventListener('click', () => {
+  document.getElementById('mobileMenu').classList.remove('open');
+});
+function closeMobile() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── Service tabs ──
+document.getElementById('serviceTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const tab = btn.dataset.tab;
+  document.querySelectorAll('.tab-panel').forEach(p => {
+    p.style.display = p.dataset.panel === tab ? 'block' : 'none';
+  });
+});
+
+// ── FAQ accordion ──
+document.getElementById('faqList').addEventListener('click', e => {
+  const q = e.target.closest('.faq-q');
+  if (!q) return;
+  const item = q.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+});
+
+// ── Scroll reveal ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Contact form ──
+function submitForm() {
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('femail').value.trim();
+  const msg   = document.getElementById('fmsg').value.trim();
+  const fb    = document.getElementById('formFeedback');
+  if (!fname || !email || !msg) {
+    fb.style.display = 'block';
+    fb.style.background = 'rgba(255,107,107,.1)';
+    fb.style.border = '1px solid rgba(255,107,107,.28)';
+    fb.style.color = '#ff6b6b';
+    fb.textContent = '// Please fill in your name, email, and message.';
+    return;
+  }
+  fb.style.display = 'block';
+  fb.style.background = 'rgba(0,242,255,.08)';
+  fb.style.border = '1px solid rgba(0,242,255,.28)';
+  fb.style.color = 'var(--pixel-accent)';
+  fb.textContent = '// Message received. I\'ll be in touch within 24 hours.';
+  ['fname','lname','femail','fsubject','fmsg'].forEach(id => { document.getElementById(id).value = ''; });
+}
+
+// ── Smooth anchor scroll (offset for fixed nav) ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      window.scrollTo({ top: target.offsetTop - 72, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+</body>
+</html>
